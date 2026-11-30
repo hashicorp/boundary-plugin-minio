@@ -1,0 +1,33 @@
+# Copyright IBM Corp. 2025, 2026
+# SPDX-License-Identifier: MPL-2.0
+
+# See GitHub's docs for more information on this file:
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "gomod"
+    directories:
+      - "/"
+      - "/madmin"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+    groups:
+      go:
+        applies-to: "version-updates"
+        patterns:
+          - "*"
+      go-security:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
